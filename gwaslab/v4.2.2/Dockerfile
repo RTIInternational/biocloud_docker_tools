@@ -60,4 +60,3 @@ ENV XDG_CACHE_HOME=/data/.cache
 
 # Default command
 CMD ["python3", "-c", "import gwaslab as gl; print(f'GWASLab version: {gl.__version__}')"]
-

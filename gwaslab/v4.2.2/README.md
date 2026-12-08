@@ -58,11 +58,14 @@ For multi-input plotters, supply one format per file and one metadata JSON per t
 | `gwaslab_sumstats_infer_strand.py` | `mysumstats.infer_strand()` | Infer strand for palindromic SNPs/indels using VCF |
 | `gwaslab_sumstats_flip_allele_stats.py` | `mysumstats.flip_allele_stats()` | Adjust statistics after strand/allele flipping |
 | `gwaslab_sumstats_assign_rsid.py` | `mysumstats.assign_rsid()` | Assign rsIDs from reference VCF/TSV |
+| `gwaslab_sumstats_assign_rsid2.py` | `mysumstats.assign_rsid2()` | Assign rsIDs from reference VCF/BCF or lookup TSV |
 | `gwaslab_sumstats_rsid_to_chrpos.py` | `mysumstats.rsid_to_chrpos()` | Assign coordinates from rsIDs via HDF5/VCF |
 | `gwaslab_sumstats_check_af.py` | `mysumstats.check_af()` | Check DAF difference vs reference VCF |
 | `gwaslab_sumstats_infer_af.py` | `mysumstats.infer_af()` | Infer EAF from reference VCF |
 | `gwaslab_sumstats_to_format.py` | `mysumstats.to_format()` | Export to LDSC, PLINK, METAL, SSF, etc. |
 | `gwaslab_sumstats_report.py` | `mysumstats.report()` | Generate complete HTML QC report |
+
+GWASLab 4.2.2 can raise an `UnboundLocalError` when `assign_rsid2()` uses a TSV without a VCF/BCF and variants need assignment. Use a VCF/BCF reference with `--ref_rsid_vcf`; `--ref_rsid_tsv` can also be supplied as a reusable lookup.
 
 #### Fix (`sumstats/fix/`)
 
