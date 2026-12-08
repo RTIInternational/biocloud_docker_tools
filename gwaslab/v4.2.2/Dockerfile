@@ -36,16 +36,21 @@ RUN apt update && apt install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Add plotting, sumstats, reference, and io CLI wrappers
-ADD common/gwaslab_*.py /opt/
-ADD plot/gwaslab_plot_*.py /opt/
-ADD reference/gwaslab_*.py /opt/
-ADD sumstats/core/gwaslab_sumstats_*.py /opt/
-ADD sumstats/fix/gwaslab_sumstats_*.py /opt/
-ADD sumstats/filter/gwaslab_sumstats_*.py /opt/
-ADD sumstats/downstream/gwaslab_sumstats_*.py /opt/
-ADD workflows/gwaslab*.py /opt/
-RUN chmod 755 /opt/gwaslab_*.py
-ENV PATH="/opt:${PATH}"
+RUN mkdir -p /opt/common
+ADD common/gwaslab_*.py /opt/common/
+RUN mkdir -p /opt/plot
+ADD plot/gwaslab_plot_*.py /opt/plot/
+RUN mkdir -p /opt/reference
+ADD reference/gwaslab_*.py /opt/reference/
+RUN mkdir -p /opt/sumstats/{core,fix,filter,downstream}
+ADD sumstats/core/gwaslab_sumstats_*.py /opt/sumstats/core/
+ADD sumstats/fix/gwaslab_sumstats_*.py /opt/sumstats/fix/
+ADD sumstats/filter/gwaslab_sumstats_*.py /opt/sumstats/filter/
+ADD sumstats/downstream/gwaslab_sumstats_*.py /opt/sumstats/downstream/
+RUN mkdir -p /opt/workflows
+ADD workflows/gwaslab*.py /opt/workflows/
+RUN chmod -R 755 /opt/
+ENV PATH="/opt:/opt/common:/opt/plot:/opt/reference:/opt/sumstats/core:/opt/sumstats/fix:/opt/sumstats/filter:/opt/sumstats/downstream:/opt/workflows:${PATH}"
 
 # Set working directory
 RUN mkdir -p /data/inputs
