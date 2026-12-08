@@ -713,9 +713,10 @@ logr::log_print(
 )
 logr::log_print(file.path(out_dir, "sdf_processed.rds"), console = FALSE)
 
-# Beta-value matrix table
+# Beta-value matrix table (probe IDs are row names; write them as a column)
 write.table(
-  beta_values_mat, file.path(out_dir, "beta_values.txt"), sep = "\t",
+  tibble::rownames_to_column(as.data.frame(beta_values_mat), var = "Probe_ID"),
+  file.path(out_dir, "beta_values.txt"), sep = "\t",
   row.names = FALSE, quote = FALSE
 )
 
@@ -741,7 +742,8 @@ m_values_mat <- m_values |>
   as.matrix()
 
 write.table(
-  m_values_mat, file.path(out_dir, "m_values.txt"), sep = "\t",
+  tibble::rownames_to_column(as.data.frame(m_values_mat), var = "Probe_ID"),
+  file.path(out_dir, "m_values.txt"), sep = "\t",
   row.names = FALSE, quote = FALSE
 )
 
