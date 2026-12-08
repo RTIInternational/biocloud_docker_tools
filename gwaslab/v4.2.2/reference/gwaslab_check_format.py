@@ -15,8 +15,18 @@ def main():
         description="Inspect predefined header mappings for GWAS format presets in GWASLab.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
-    parser.add_argument("--fmt", required=True, type=str, help="Format name to check (e.g. 'plink2', 'saige', 'metal', 'ldsc', etc.).")
-    parser.add_argument("--out_json", type=str, default=None, help="Optional output JSON file path.")
+    parser.add_argument(
+        "--fmt",
+        required=True,
+        type=str,
+        help="Format name to check (e.g. 'plink2', 'saige', 'metal', 'ldsc', etc.)."
+    )
+    parser.add_argument(
+        "--out_json",
+        type=str,
+        default=None,
+        help="Optional output JSON file path."
+    )
 
     args = parser.parse_args()
 

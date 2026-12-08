@@ -19,29 +19,114 @@ def parse_args():
     )
 
     # Required inputs
-    parser.add_argument("--path1", required=True, type=str, help="Path to first summary statistics file.")
-    parser.add_argument("--path2", required=True, type=str, help="Path to second summary statistics file.")
-    parser.add_argument("--out", required=True, type=str, help="Output image file path (e.g. out.png, out.pdf).")
+    parser.add_argument(
+        "--path1",
+        required=True,
+        type=str,
+        help="Path to first summary statistics file."
+    )
+    parser.add_argument(
+        "--path2",
+        required=True,
+        type=str,
+        help="Path to second summary statistics file."
+    )
+    parser.add_argument(
+        "--out",
+        required=True,
+        type=str,
+        help="Output image file path (e.g. out.png, out.pdf)."
+    )
 
     # Titles and labels
-    parser.add_argument("--titles", nargs=2, default=None, help="Titles for upper and lower panels.")
-    parser.add_argument("--id1", type=str, default="Study 1", help="Identifier for study 1.")
-    parser.add_argument("--id2", type=str, default="Study 2", help="Identifier for study 2.")
+    parser.add_argument(
+        "--titles",
+        nargs=2,
+        default=None,
+        help="Titles for upper and lower panels."
+    )
+    parser.add_argument(
+        "--id1",
+        type=str,
+        default="Study 1",
+        help="Identifier for study 1."
+    )
+    parser.add_argument(
+        "--id2",
+        type=str,
+        default="Study 2",
+        help="Identifier for study 2."
+    )
 
     # Thresholds & filtering
-    parser.add_argument("--build", type=str, default="19", help="Genome build ('19' or '38').")
-    parser.add_argument("--sig_level", type=float, default=5e-8, help="Significance threshold line.")
-    parser.add_argument("--suggestive_sig_level", type=float, default=5e-6, help="Suggestive significance threshold.")
-    parser.add_argument("--suggestive_sig_line", action="store_true", default=False, help="Draw suggestive significance line.")
-    parser.add_argument("--skip", type=float, default=0.0, help="Minimum -log10(P) to display.")
-    parser.add_argument("--cut", type=float, default=0.0, help="Cap variant -log10(P) above this threshold.")
-    parser.add_argument("--anno", action="store_true", default=False, help="Annotate lead variants.")
-    parser.add_argument("--anno_max_rows", type=int, default=40, help="Maximum number of annotations.")
-    parser.add_argument("--highlight", nargs="+", default=[], help="List of variant IDs to highlight.")
-    parser.add_argument("--colors", nargs="+", default=["#597FBD", "#74BAD3"], help="Alternating chromosome colors.")
+    parser.add_argument(
+        "--build",
+        type=str,
+        default="19",
+        help="Genome build ('19' or '38')."
+    )
+    parser.add_argument(
+        "--sig_level",
+        type=float,
+        default=5e-8,
+        help="Significance threshold line."
+    )
+    parser.add_argument(
+        "--suggestive_sig_level",
+        type=float,
+        default=5e-6,
+        help="Suggestive significance threshold."
+    )
+    parser.add_argument(
+        "--suggestive_sig_line",
+        action="store_true",
+        default=False,
+        help="Draw suggestive significance line."
+    )
+    parser.add_argument(
+        "--skip",
+        type=float,
+        default=0.0,
+        help="Minimum -log10(P) to display."
+    )
+    parser.add_argument(
+        "--cut",
+        type=float,
+        default=0.0,
+        help="Cap variant -log10(P) above this threshold."
+    )
+    parser.add_argument(
+        "--anno",
+        action="store_true",
+        default=False,
+        help="Annotate lead variants."
+    )
+    parser.add_argument(
+        "--anno_max_rows",
+        type=int,
+        default=40,
+        help="Maximum number of annotations."
+    )
+    parser.add_argument(
+        "--highlight",
+        nargs="+",
+        default=[],
+        help="List of variant IDs to highlight."
+    )
+    parser.add_argument(
+        "--colors",
+        nargs="+",
+        default=["#597FBD", "#74BAD3"],
+        help="Alternating chromosome colors."
+    )
 
     # JSON options
-    parser.add_argument("--fig_kwargs_json", type=str, default=None, help="JSON string for fig_kwargs.")
+    parser.add_argument(
+        "--fig_kwargs_json",
+        type=str,
+        default=None,
+        help="JSON string for fig_kwargs."
+    )
 
     return parser.parse_args()
 

@@ -20,20 +20,81 @@ def parse_args():
     )
 
     # Required inputs
-    parser.add_argument("--ldscrg", required=True, type=str, help="Path to LDSC genetic correlation log or parsed table.")
-    parser.add_argument("--out", required=True, type=str, help="Output image file path (e.g. out.png, out.pdf).")
+    parser.add_argument(
+        "--ldscrg",
+        required=True,
+        type=str,
+        help="Path to LDSC genetic correlation log or parsed table."
+    )
+    parser.add_argument(
+        "--out",
+        required=True,
+        type=str,
+        help="Output image file path (e.g. out.png, out.pdf)."
+    )
 
     # Options
-    parser.add_argument("--p", type=str, default="p", help="P-value column name.")
-    parser.add_argument("--rg", type=str, default="rg", help="rg correlation column name.")
-    parser.add_argument("--p1", type=str, default="p1", help="Trait 1 column name.")
-    parser.add_argument("--p2", type=str, default="p2", help="Trait 2 column name.")
-    parser.add_argument("--cmap", type=str, default="RdBu_r", help="Colormap name.")
-    parser.add_argument("--fdr_method", type=str, default="bh", choices=["bh", "by", "bonferroni"], help="FDR correction method.")
-    parser.add_argument("--fontsize", type=int, default=12, help="Font size.")
-    parser.add_argument("--asize", type=int, default=10, help="Annotation text size.")
-    parser.add_argument("--square", action="store_true", default=False, help="Force square cells.")
-    parser.add_argument("--fig_kwargs_json", type=str, default=None, help="JSON string for fig_kwargs.")
+    parser.add_argument(
+        "--p",
+        type=str,
+        default="p",
+        help="P-value column name."
+    )
+    parser.add_argument(
+        "--rg",
+        type=str,
+        default="rg",
+        help="rg correlation column name."
+    )
+    parser.add_argument(
+        "--p1",
+        type=str,
+        default="p1",
+        help="Trait 1 column name."
+    )
+    parser.add_argument(
+        "--p2",
+        type=str,
+        default="p2",
+        help="Trait 2 column name."
+    )
+    parser.add_argument(
+        "--cmap",
+        type=str,
+        default="RdBu_r",
+        help="Colormap name."
+    )
+    parser.add_argument(
+        "--fdr_method",
+        type=str,
+        default="bh",
+        choices=["bh", "by", "bonferroni"],
+        help="FDR correction method."
+    )
+    parser.add_argument(
+        "--fontsize",
+        type=int,
+        default=12,
+        help="Font size."
+    )
+    parser.add_argument(
+        "--asize",
+        type=int,
+        default=10,
+        help="Annotation text size."
+    )
+    parser.add_argument(
+        "--square",
+        action="store_true",
+        default=False,
+        help="Force square cells."
+    )
+    parser.add_argument(
+        "--fig_kwargs_json",
+        type=str,
+        default=None,
+        help="JSON string for fig_kwargs."
+    )
 
     return parser.parse_args()
 

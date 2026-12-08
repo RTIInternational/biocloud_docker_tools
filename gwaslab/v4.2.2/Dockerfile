@@ -26,28 +26,31 @@ RUN apt update && apt install -y --no-install-recommends \
     && rm ttf-mscorefonts-installer_3.8_all.deb \
     && fc-cache -f -v \
     && pip install --upgrade pip \
+    && python -m pip install --no-cache-dir "tables" \
     && python -m pip install --no-cache-dir "gwaslab==4.2.2" \
     && python -m pip install --upgrade "numpy>=2.0" \
     && python -m pip install --no-cache-dir notebook \
+    && python -m pip install --no-cache-dir "pysam" \
+    && python -m pip install --no-cache-dir "weasyprint" \
     && apt purge -y --auto-remove build-essential \
     && rm -rf /var/lib/apt/lists/*
 
 # Add plotting, sumstats, reference, and io CLI wrappers
-ADD io/gwaslab_*.py /opt/
+ADD common/gwaslab_*.py /opt/
 ADD plot/gwaslab_plot_*.py /opt/
 ADD reference/gwaslab_*.py /opt/
 ADD sumstats/core/gwaslab_sumstats_*.py /opt/
 ADD sumstats/fix/gwaslab_sumstats_*.py /opt/
 ADD sumstats/filter/gwaslab_sumstats_*.py /opt/
 ADD sumstats/downstream/gwaslab_sumstats_*.py /opt/
-ADD sumstats/gwaslab_sumstats_common.py /opt/
 ADD workflows/gwaslab*.py /opt/
 RUN chmod 755 /opt/gwaslab_*.py
 ENV PATH="/opt:${PATH}"
 
 # Set working directory
-RUN mkdir -p /data
+RUN mkdir -p /data/inputs
 WORKDIR /data
+ADD inputs/formatbook.json /data/inputs/
 RUN chmod 777 /data
 ENV GWASLAB_DATA_DIR="/data"
 ENV GWASLAB_CONFIG="/data/config.json"

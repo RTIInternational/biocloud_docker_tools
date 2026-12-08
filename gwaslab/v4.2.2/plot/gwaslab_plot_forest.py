@@ -20,20 +20,80 @@ def parse_args():
     )
 
     # Required inputs
-    parser.add_argument("--data", required=True, type=str, help="Path to input table (TSV/CSV) containing study effects.")
-    parser.add_argument("--out", required=True, type=str, help="Output image file path (e.g. out.png, out.pdf).")
-    parser.add_argument("--beta_col", required=True, type=str, help="Column name for effect sizes (BETA/OR).")
-    parser.add_argument("--se_col", required=True, type=str, help="Column name for standard errors.")
+    parser.add_argument(
+        "--data",
+        required=True,
+        type=str,
+        help="Path to input table (TSV/CSV) containing study effects."
+    )
+    parser.add_argument(
+        "--out",
+        required=True,
+        type=str,
+        help="Output image file path (e.g. out.png, out.pdf)."
+    )
+    parser.add_argument(
+        "--beta_col",
+        required=True,
+        type=str,
+        help="Column name for effect sizes (BETA/OR)."
+    )
+    parser.add_argument(
+        "--se_col",
+        required=True,
+        type=str,
+        help="Column name for standard errors."
+    )
 
     # Optional styling and grouping options
-    parser.add_argument("--sep", type=str, default="\t", help="Field delimiter for input data table.")
-    parser.add_argument("--study_col", type=str, default=None, help="Column name for study/cohort labels.")
-    parser.add_argument("--group_col", type=str, default=None, help="Column name for grouping/stratification.")
-    parser.add_argument("--font_family", type=str, default="Arial", help="Font family.")
-    parser.add_argument("--fontsize", type=int, default=12, help="Font size.")
-    parser.add_argument("--colors", nargs="+", default=["#597FBD", "#74BAD3"], help="Color palette list.")
-    parser.add_argument("--fig_kwargs_json", type=str, default=None, help="JSON string for fig_kwargs.")
-    parser.add_argument("--save_kwargs_json", type=str, default=None, help="JSON string for save_kwargs.")
+    parser.add_argument(
+        "--sep",
+        type=str,
+        default="\t",
+        help="Field delimiter for input data table."
+    )
+    parser.add_argument(
+        "--study_col",
+        type=str,
+        default=None,
+        help="Column name for study/cohort labels."
+    )
+    parser.add_argument(
+        "--group_col",
+        type=str,
+        default=None,
+        help="Column name for grouping/stratification."
+    )
+    parser.add_argument(
+        "--font_family",
+        type=str,
+        default="Arial",
+        help="Font family."
+    )
+    parser.add_argument(
+        "--fontsize",
+        type=int,
+        default=12,
+        help="Font size."
+    )
+    parser.add_argument(
+        "--colors",
+        nargs="+",
+        default=["#597FBD", "#74BAD3"],
+        help="Color palette list."
+    )
+    parser.add_argument(
+        "--fig_kwargs_json",
+        type=str,
+        default=None,
+        help="JSON string for fig_kwargs."
+    )
+    parser.add_argument(
+        "--save_kwargs_json",
+        type=str,
+        default=None,
+        help="JSON string for save_kwargs."
+    )
 
     return parser.parse_args()
 

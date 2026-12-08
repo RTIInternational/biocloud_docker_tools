@@ -31,11 +31,14 @@ docker build -t rtibiocloud/gwaslab:v4.2.2 biocloud_docker_tools/gwaslab/v4.2.2/
 
 ### Sumstats CLI Scripts
 
-Each wrapper initializes the `Sumstats` object from an input file (`--sumstats`) and optional format/column mappings (`--fmt`, `--snpid`, `--chrom`, etc.):
+Each wrapper loads the file supplied with `--sumstats_file`. Specify `--sumstats_file_fmt table` for a table or `--sumstats_file_fmt pickle` for a GWASLab Sumstats pickle.
 
-Shared argument parsing, `Sumstats` loading, and formatted output helpers live in `sumstats/gwaslab_sumstats_common.py`. The Docker image copies this module alongside the wrappers in `/opt/`.
+Shared `Sumstats` loading and formatted output helpers live in `common/gwaslab_common.py`. The Docker image copies this module to `/opt/common/` alongside the wrappers.
 
-The shared parser accepts the GWASLab 4.2.2 `Sumstats()` column mappings and metadata options, including `--other`, `--include`, and `--exclude` followed by column names. Use `--input_tab_fmt` for the constructor's `tab_fmt` (separate from export-format options), and `--readargs_json` for a JSON object of input-reading settings. `--n`, `--ncase`, `--ncontrol`, and `--dof` accept column names or integer constants.
+Table inputs require `--sumstats_metadata_json` with a JSON object of `Sumstats()` constructor parameters; use `templates/sumstats_metadata_template.json` as a starting point. `--sumstats_file` overrides any `sumstats` value in the metadata. Put additional reader keyword arguments in its `kwreadargs` object. Pickle inputs do not require metadata and must contain a GWASLab `Sumstats` object; only load trusted pickle files.
+
+For wrappers using `--out_fmts`, `gsf` writes `<out_prefix>.gsf` using GWASLab's default Parquet compression.
+For multi-input plotters, supply one format per file and one metadata JSON per table, in table order. For `gwaslab_plot_ld_block.py`, the file and format are optional together; table input also requires metadata.
 
 #### Core (`sumstats/core/`)
 
@@ -130,27 +133,18 @@ This Docker image includes dedicated command-line plotting wrappers located in `
 | Script | GWASLab Function | Description |
 | --- | --- | --- |
 | `gwaslab_download_ref.py` | `gl.download_ref()` | Download reference files (HapMap3, 1000G, FASTA, chain, etc.) |
-| `gwaslab_get_path.py` | `gl.get_path()` | Retrieve local path for reference keyword identifier |
 | `gwaslab_check_format.py` | `gl.check_format()` | Inspect predefined header mappings for GWAS format presets |
 | `gwaslab_download_sumstats.py` | `gl.download_sumstats()` | Download GWAS Catalog summary statistics by GCST accession |
 | `gwaslab_get_power.py` | `gl.get_power()` | Calculate statistical power for association studies |
-
-### I/O CLI Scripts (`io/`)
-
-| Script | GWASLab Function | Description |
-| --- | --- | --- |
-| `gwaslab_read_ldsc.py` | `gl.read_ldsc()` | Parse LDSC heritability (`h2`) and genetic correlation (`rg`) outputs |
-| `gwaslab_load_pickle.py` | `gl.load_pickle()` | Load GWASLab object from pickle and export |
-| `gwaslab_load_gsf.py` | `gl.load_gsf()` | Load GWAS sumstats from GSF format with predicate pushdown |
-| `gwaslab_read_gtf.py` | `gl.read_gtf()` | Fast GTF gene annotation file parser and filter |
-| `gwaslab_read_bed.py` | `gl.read_bed()` | Read and parse genomic BED interval files |
 
 #### CLI Example
 
 ```bash
 docker run --rm -v /path/to/data:/data rtibiocloud/gwaslab:v4.2.2 \
     gwaslab_plot_mqq.py \
-        --sumstats /data/gwas_summary_stats.tsv.gz \
+        --sumstats_file /data/sumstats.tsv \
+        --sumstats_file_fmt table \
+        --sumstats_metadata_json /data/sumstats_metadata.json \
         --mode mqq \
         --sig_level 5e-8 \
         --anno \

@@ -14,17 +14,73 @@ def main():
         description="Calculate statistical power for genetic association studies using GWASLab.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
-    parser.add_argument("--mode", type=str, default="q", choices=["q", "b"], help="Mode ('q' for quantitative, 'b' for binary).")
-    parser.add_argument("--n", type=int, default=None, help="Sample size (quantitative mode).")
-    parser.add_argument("--beta", type=float, default=None, help="Effect size (quantitative mode).")
-    parser.add_argument("--eaf", type=float, default=0.2, help="Effect allele frequency.")
-    parser.add_argument("--vary", type=float, default=1.0, help="Phenotype variance (quantitative mode).")
-    parser.add_argument("--ncase", type=int, default=None, help="Case count (binary mode).")
-    parser.add_argument("--ncontrol", type=int, default=None, help="Control count (binary mode).")
-    parser.add_argument("--genotype_or", type=float, default=None, help="Genotype Odds Ratio (binary mode).")
-    parser.add_argument("--genotype_rr", type=float, default=None, help="Genotype Relative Risk (binary mode).")
-    parser.add_argument("--prevalence", type=float, default=0.01, help="Disease prevalence in population (binary mode).")
-    parser.add_argument("--sig_level", type=float, default=5e-8, help="Significance threshold.")
+    parser.add_argument(
+        "--mode",
+        type=str,
+        default="q",
+        choices=["q", "b"],
+        help="Mode ('q' for quantitative, 'b' for binary)."
+    )
+    parser.add_argument(
+        "--n",
+        type=int,
+        default=None,
+        help="Sample size (quantitative mode)."
+    )
+    parser.add_argument(
+        "--beta",
+        type=float,
+        default=None,
+        help="Effect size (quantitative mode)."
+    )
+    parser.add_argument(
+        "--eaf",
+        type=float,
+        default=0.2,
+        help="Effect allele frequency."
+    )
+    parser.add_argument(
+        "--vary",
+        type=float,
+        default=1.0,
+        help="Phenotype variance (quantitative mode)."
+    )
+    parser.add_argument(
+        "--ncase",
+        type=int,
+        default=None,
+        help="Case count (binary mode)."
+    )
+    parser.add_argument(
+        "--ncontrol",
+        type=int,
+        default=None,
+        help="Control count (binary mode)."
+    )
+    parser.add_argument(
+        "--genotype_or",
+        type=float,
+        default=None,
+        help="Genotype Odds Ratio (binary mode)."
+    )
+    parser.add_argument(
+        "--genotype_rr",
+        type=float,
+        default=None,
+        help="Genotype Relative Risk (binary mode)."
+    )
+    parser.add_argument(
+        "--prevalence",
+        type=float,
+        default=0.01,
+        help="Disease prevalence in population (binary mode)."
+    )
+    parser.add_argument(
+        "--sig_level",
+        type=float,
+        default=5e-8,
+        help="Significance threshold."
+    )
 
     args = parser.parse_args()
 

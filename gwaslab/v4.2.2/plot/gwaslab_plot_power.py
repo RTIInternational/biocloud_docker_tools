@@ -19,19 +19,80 @@ def parse_args():
     )
 
     # Output file
-    parser.add_argument("--out", required=True, type=str, help="Output image file path (e.g. out.png, out.pdf).")
+    parser.add_argument(
+        "--out",
+        required=True,
+        type=str,
+        help="Output image file path (e.g. out.png, out.pdf)."
+    )
 
     # Mode & parameters
-    parser.add_argument("--mode", type=str, default="q", choices=["q", "b"], help="Trait mode: 'q' for quantitative or 'b' for binary.")
-    parser.add_argument("--extended", action="store_true", default=False, help="Use extended power grid (plot_power_x).")
-    parser.add_argument("--ns", nargs="+", type=int, default=[10000, 20000, 50000], help="Sample sizes to plot.")
-    parser.add_argument("--ncases", nargs="+", type=int, default=None, help="Case counts for binary traits.")
-    parser.add_argument("--ncontrols", nargs="+", type=int, default=None, help="Control counts for binary traits.")
-    parser.add_argument("--prevalences", nargs="+", type=float, default=None, help="Prevalences for binary traits.")
-    parser.add_argument("--sig_levels", nargs="+", type=float, default=[5e-8], help="Significance levels.")
-    parser.add_argument("--font_family", type=str, default="Arial", help="Font family.")
-    parser.add_argument("--fontsize", type=int, default=12, help="Font size.")
-    parser.add_argument("--fig_kwargs_json", type=str, default=None, help="JSON string for fig_kwargs.")
+    parser.add_argument(
+        "--mode",
+        type=str,
+        default="q",
+        choices=["q", "b"],
+        help="Trait mode: 'q' for quantitative or 'b' for binary."
+    )
+    parser.add_argument(
+        "--extended",
+        action="store_true",
+        default=False,
+        help="Use extended power grid (plot_power_x)."
+    )
+    parser.add_argument(
+        "--ns",
+        nargs="+",
+        type=int,
+        default=[10000, 20000, 50000],
+        help="Sample sizes to plot."
+    )
+    parser.add_argument(
+        "--ncases",
+        nargs="+",
+        type=int,
+        default=None,
+        help="Case counts for binary traits."
+    )
+    parser.add_argument(
+        "--ncontrols",
+        nargs="+",
+        type=int,
+        default=None,
+        help="Control counts for binary traits."
+    )
+    parser.add_argument(
+        "--prevalences",
+        nargs="+",
+        type=float,
+        default=None,
+        help="Prevalences for binary traits."
+    )
+    parser.add_argument(
+        "--sig_levels",
+        nargs="+",
+        type=float,
+        default=[5e-8],
+        help="Significance levels."
+    )
+    parser.add_argument(
+        "--font_family",
+        type=str,
+        default="Arial",
+        help="Font family."
+    )
+    parser.add_argument(
+        "--fontsize",
+        type=int,
+        default=12,
+        help="Font size."
+    )
+    parser.add_argument(
+        "--fig_kwargs_json",
+        type=str,
+        default=None,
+        help="JSON string for fig_kwargs."
+    )
 
     return parser.parse_args()
 

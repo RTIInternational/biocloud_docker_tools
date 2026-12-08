@@ -15,12 +15,42 @@ def main():
         description="Download GWAS Catalog summary statistics by GCST study accession using GWASLab.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
-    parser.add_argument("--gcst_id", required=True, type=str, help="GWAS Catalog accession (e.g. 'GCST90002446').")
-    parser.add_argument("--out_dir", type=str, default="./", help="Directory to store downloaded summary statistics.")
-    parser.add_argument("--filename", type=str, default=None, help="Output filename.")
-    parser.add_argument("--harmonised", action="store_true", default=True, help="Prioritize harmonised summary statistics.")
-    parser.add_argument("--raw", action="store_false", dest="harmonised", help="Download raw files directly.")
-    parser.add_argument("--overwrite", action="store_true", default=False, help="Overwrite existing output files.")
+    parser.add_argument(
+        "--gcst_id",
+        required=True,
+        type=str,
+        help="GWAS Catalog accession (e.g. 'GCST90002446')."
+    )
+    parser.add_argument(
+        "--out_dir",
+        type=str,
+        default="./",
+        help="Directory to store downloaded summary statistics."
+    )
+    parser.add_argument(
+        "--filename",
+        type=str,
+        default=None,
+        help="Output filename."
+    )
+    parser.add_argument(
+        "--harmonised",
+        action="store_true",
+        default=True,
+        help="Prioritize harmonised summary statistics."
+    )
+    parser.add_argument(
+        "--raw",
+        action="store_false",
+        dest="harmonised",
+        help="Download raw files directly."
+    )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        default=False,
+        help="Overwrite existing output files."
+    )
 
     args = parser.parse_args()
 

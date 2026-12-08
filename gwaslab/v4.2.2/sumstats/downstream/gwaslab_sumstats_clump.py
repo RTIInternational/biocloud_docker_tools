@@ -8,17 +8,19 @@ import importlib.util
 import sys
 from pathlib import Path
 
-_SUMSTATS_DIR = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(_SUMSTATS_DIR))
-_SUMSTATS_SPEC = importlib.util.spec_from_file_location(
-    "gwaslab_sumstats_common", _SUMSTATS_DIR / "gwaslab_sumstats_common.py"
+_SCRIPT_DIR = Path(__file__).resolve().parent
+_COMMON_DIR = _SCRIPT_DIR / "common"
+if not (_COMMON_DIR / "gwaslab_common.py").is_file():
+    _COMMON_DIR = _SCRIPT_DIR.parents[1] / "common"
+sys.path.insert(0, str(_COMMON_DIR))
+_COMMON_SPEC = importlib.util.spec_from_file_location(
+    "gwaslab_common", _COMMON_DIR / "gwaslab_common.py"
 )
-if _SUMSTATS_SPEC is None or _SUMSTATS_SPEC.loader is None:
-    raise ImportError(f"Cannot load gwaslab_sumstats_common from {_SUMSTATS_DIR}")
-_SUMSTATS_MODULE = importlib.util.module_from_spec(_SUMSTATS_SPEC)
-_SUMSTATS_SPEC.loader.exec_module(_SUMSTATS_MODULE)
-add_sumstats_args = _SUMSTATS_MODULE.add_sumstats_args
-load_sumstats = _SUMSTATS_MODULE.load_sumstats
+if _COMMON_SPEC is None or _COMMON_SPEC.loader is None:
+    raise ImportError(f"Cannot load gwaslab_common from {_COMMON_DIR}")
+_COMMON_MODULE = importlib.util.module_from_spec(_COMMON_SPEC)
+_COMMON_SPEC.loader.exec_module(_COMMON_MODULE)
+load_sumstats = _COMMON_MODULE.load_sumstats
 
 
 
@@ -27,17 +29,84 @@ def main():
         description="Perform LD clumping using PLINK2 through GWASLab.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
-    add_sumstats_args(parser)
-    parser.add_argument("--out", required=True, type=str, help="Output prefix for clumping results.")
-    parser.add_argument("--bfile", type=str, default=None, help="Prefix to PLINK binary files (.bed/.bim/.fam).")
-    parser.add_argument("--pfile", type=str, default=None, help="Prefix to PLINK2 files (.pgen/.pvar/.psam).")
-    parser.add_argument("--vcf", type=str, default=None, help="Path to reference VCF.")
-    parser.add_argument("--clump_p1", type=float, default=5e-8, help="Primary significance threshold.")
-    parser.add_argument("--clump_p2", type=float, default=1e-5, help="Secondary significance threshold.")
-    parser.add_argument("--clump_r2", type=float, default=0.1, help="LD r^2 threshold.")
-    parser.add_argument("--clump_kb", type=int, default=250, help="Clumping window size in kb.")
-    parser.add_argument("--threads", type=int, default=4, help="PLINK2 threads.")
-    parser.add_argument("--plink2", type=str, default="plink2", help="Path to PLINK2 executable.")
+    parser.add_argument(
+        "--sumstats_file",
+        required=True,
+        type=str,
+        help="Path to the summary statistics file."
+    )
+    parser.add_argument(
+        "--sumstats_file_fmt",
+        required=True,
+        type=str,
+        choices=["pickle", "table"],
+        help="Format of the summary statistics file."
+    )
+    parser.add_argument(
+        "--sumstats_metadata_json",
+        type=str,
+        help="Sumstats metadata JSON file; required for table input."
+    )
+    parser.add_argument(
+        "--out",
+        required=True,
+        type=str,
+        help="Output prefix for clumping results."
+    )
+    parser.add_argument(
+        "--bfile",
+        type=str,
+        default=None,
+        help="Prefix to PLINK binary files (.bed/.bim/.fam)."
+    )
+    parser.add_argument(
+        "--pfile",
+        type=str,
+        default=None,
+        help="Prefix to PLINK2 files (.pgen/.pvar/.psam)."
+    )
+    parser.add_argument(
+        "--vcf",
+        type=str,
+        default=None,
+        help="Path to reference VCF."
+    )
+    parser.add_argument(
+        "--clump_p1",
+        type=float,
+        default=5e-8,
+        help="Primary significance threshold."
+    )
+    parser.add_argument(
+        "--clump_p2",
+        type=float,
+        default=1e-5,
+        help="Secondary significance threshold."
+    )
+    parser.add_argument(
+        "--clump_r2",
+        type=float,
+        default=0.1,
+        help="LD r^2 threshold."
+    )
+    parser.add_argument(
+        "--clump_kb",
+        type=int,
+        default=250,
+        help="Clumping window size in kb."
+    )
+    parser.add_argument(
+        "--threads",
+        type=int,
+        default=4,
+        help="PLINK2 threads."
+    )
+    parser.add_argument(
+        "--plink2",
+        type=str,
+        default="plink2",
+        help="Path to PLINK2 executable."
+    )
 
     args = parser.parse_args()
 

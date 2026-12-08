@@ -15,8 +15,18 @@ def main():
         description="Download a reference file (HapMap3, 1000G, FASTA, chain, etc.) using GWASLab.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
-    parser.add_argument("--name", required=True, type=str, help="Reference file identifier (e.g. '1kg_eur_vcf', 'fasta38', 'hm3', etc.).")
-    parser.add_argument("--out_dir", type=str, default=None, help="Optional directory to save the reference file.")
+    parser.add_argument(
+        "--name",
+        required=True,
+        type=str,
+        help="Reference file identifier (e.g. '1kg_eur_vcf', 'fasta38', 'hm3', etc.)."
+    )
+    parser.add_argument(
+        "--out_dir",
+        type=str,
+        default=None,
+        help="Optional directory to save the reference file."
+    )
 
     args = parser.parse_args()
 
