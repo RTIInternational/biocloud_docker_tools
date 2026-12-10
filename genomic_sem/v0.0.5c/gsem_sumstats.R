@@ -127,7 +127,6 @@ opt <- parse_args(parser)
 required_parameters <- c(
   "sumstats_files",
   "trait_names",
-  "sample_sizes",
   "se_logit",
   "ref_snp_list",
   "output_prefix"
@@ -164,12 +163,14 @@ betas <- if (!is.null(opt$betas)) {
 }
 
 num_traits <- length(sumstats_files)
-if (length(trait_names) != num_traits ||
-    length(sample_sizes) != num_traits ||
-    length(se_logit) != num_traits ||
-    (!is.null(ols) && length(ols) != num_traits) ||
-    (!is.null(linprob) && length(linprob) != num_traits) ||
-    (!is.null(betas) && length(betas) != num_traits)) {
+if (
+  length(trait_names) != num_traits ||
+  length(se_logit) != num_traits ||
+  (!is.null(sample_sizes) && length(sample_sizes) != num_traits) ||
+  (!is.null(ols) && length(ols) != num_traits) ||
+  (!is.null(linprob) && length(linprob) != num_traits) ||
+  (!is.null(betas) && length(betas) != num_traits)
+) {
   stop(
     "The comma-separated values for --sumstats_files, --trait_names, " ,
     "--sample_sizes, --se_logit, --ols, --linprob, and --betas must have " ,
