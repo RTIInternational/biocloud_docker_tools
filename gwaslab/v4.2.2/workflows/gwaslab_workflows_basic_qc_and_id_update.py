@@ -154,24 +154,6 @@ def main():
         # Load summary statistics
         mysumstats = load_sumstats(args)
         
-        # Fill CHR and POS from RSID if CHR or POS columns are missing
-        if (
-            (
-                "CHR" not in mysumstats.data.columns or
-                "POS" not in mysumstats.data.columns
-            ) and
-            "rsID" in mysumstats.data.columns
-        ):
-            if args.dbsnp_hdf5_dir is not None:
-                print("Filling CHR and POS from RSID using HDF5 directory:", args.dbsnp_hdf5_dir)
-                mysumstats.rsid_to_chrpos2(
-                    path=args.dbsnp_hdf5_dir,
-                    threads=args.threads,
-                    build=mysumstats.build
-                )
-            else:
-                raise ValueError("CHR and POS columns are missing and no RSID to CHR/POS HDF5 directory is provided.")
-        
         # Fill BETA from OR if OR is provided and BETA is missing
         cols = mysumstats.columns.tolist()
         if "OR" in cols and "BETA" not in cols:

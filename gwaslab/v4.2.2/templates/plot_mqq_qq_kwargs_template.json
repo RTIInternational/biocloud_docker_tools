@@ -1,0 +1,60 @@
+{
+  "mode": "qq",
+  "build": "19",
+  "check": true,
+  "verbose": true,
+
+  "skip": 0,
+  "cut": 20,
+  "cutfactor": 10,
+  "jagged": false,
+  "jagged_len": 0.01,
+  "jagged_wid": 0.01,
+
+  "stratified": false,
+  "maf_bins": [
+    [0, 0.01],
+    [0.01, 0.05],
+    [0.05, 0.25],
+    [0.25, 0.5]
+  ],
+  "maf_bin_colors": [
+    "#FFE2D1",
+    "#E1F0C4",
+    "#6BAB90",
+    "#55917F"
+  ],
+
+  "gc": true,
+  "include_chrXYMT": false,
+
+  "sig_level": 5e-8,
+  "sig_line_color": "grey",
+  "suggestive_sig_line": false,
+  "suggestive_sig_level": 1e-6,
+  "suggestive_sig_line_color": "blue",
+  "additional_line": [],
+  "additional_line_color": [],
+  "cut_line_color": "purple",
+
+  "pinpoint": [],
+  "pinpoint_color": "red",
+  "highlight": [],
+  "highlight_windowkb": 500,
+  "highlight_color": "#CB132D",
+
+  "colors": ["#597FBB", "#74BAD3"],
+  "marker_size": [5, 20],
+  "fontsize": 10,
+  "title": null,
+  "title_fontsize": 15,
+
+  "fig_kwargs": {
+    "figsize": [5, 5]
+  },
+  "save": "qq_plot.png",
+  "save_kwargs": {
+    "dpi": 300,
+    "facecolor": "white"
+  }
+}

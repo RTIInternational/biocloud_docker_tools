@@ -1,0 +1,8 @@
+{
+    "by": "DENSITY",
+    "threshold": null,
+    "windowsizekb": 500,
+    "bwindowsizekb": 100,
+    "anno": false,
+    "gls": false
+}

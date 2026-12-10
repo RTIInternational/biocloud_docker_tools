@@ -1,0 +1,80 @@
+{
+  "mode": "r",
+  "build": "19",
+  "check": true,
+  "verbose": true,
+
+  "region": [1, 1000000, 2000000],
+  "region_step": 21,
+  "region_grid": true,
+  "region_grid_line": {
+    "linewidth": 0.5,
+    "linestyle": "--"
+  },
+  "region_hspace": 0.02,
+
+  "vcf_path": "path/to/reference.vcf.gz",
+  "tabix": null,
+  "region_ref": "rs123456",
+  "region_ref_second": null,
+  "region_ld_threshold": [0.2, 0.4, 0.6, 0.8],
+  "region_ld_colors": [
+    "#E4E4E4",
+    "#020080",
+    "#86CEF9",
+    "#24FF02",
+    "#FDB700",
+    "#FF0000",
+    "#800080"
+  ],
+  "region_ld_legend": true,
+
+  "region_recombination": true,
+  "recombination_path": null,
+
+  "region_protein_coding": true,
+  "region_flank_factor": 0.05,
+  "gtf_path": "default",
+  "track_n": 4,
+  "track_n_offset": 0,
+  "track_fontsize_ratio": 0.95,
+  "track_exon_ratio": 1,
+  "track_text_offset": 1,
+  "track_font_family": "Arial",
+
+  "sig_level": 5e-8,
+  "sig_line_color": "grey",
+  "suggestive_sig_line": false,
+  "suggestive_sig_level": 1e-6,
+  "suggestive_sig_line_color": "blue",
+
+  "anno": "GENENAME",
+  "anno_sig_level": 5e-8,
+  "anno_style": "right",
+  "anno_set": [],
+  "anno_alias": {},
+  "anno_d": {},
+  "arm_scale": 1.0,
+  "arm_scale_d": {},
+
+  "pinpoint": [],
+  "pinpoint_color": "red",
+  "highlight": [],
+  "highlight_windowkb": 500,
+  "highlight_color": "#CB132D",
+
+  "marker_size": [5, 20],
+  "fontsize": 10,
+  "anno_fontsize": 10,
+  "title": null,
+  "title_fontsize": 15,
+
+  "fig_kwargs": {
+    "figsize": [15, 10]
+  },
+  "save": "regional_plot.png",
+  "save_kwargs": {
+    "dpi": 300,
+    "facecolor": "white"
+  }
+}

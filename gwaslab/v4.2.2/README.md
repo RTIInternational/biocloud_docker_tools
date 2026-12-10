@@ -31,7 +31,7 @@ docker build -t rtibiocloud/gwaslab:v4.2.2 biocloud_docker_tools/gwaslab/v4.2.2/
 
 ### Sumstats CLI Scripts
 
-Each wrapper loads the file supplied with `--sumstats_file`. Specify `--sumstats_file_fmt table` for a table or `--sumstats_file_fmt pickle` for a GWASLab Sumstats pickle.
+Sumstats wrappers generally load the file supplied with `--sumstats_file`. Specify `--sumstats_file_fmt table` for a table or `--sumstats_file_fmt pickle` for a GWASLab Sumstats pickle. Run any wrapper with `--help` for its specific arguments.
 
 Shared `Sumstats` loading and formatted output helpers live in `common/gwaslab_common.py`. The Docker image copies this module to `/opt/common/` alongside the wrappers.
 
@@ -60,12 +60,15 @@ For multi-input plotters, supply one format per file and one metadata JSON per t
 | `gwaslab_sumstats_assign_rsid.py` | `mysumstats.assign_rsid()` | Assign rsIDs from reference VCF/TSV |
 | `gwaslab_sumstats_assign_rsid2.py` | `mysumstats.assign_rsid2()` | Assign rsIDs from reference VCF/BCF or lookup TSV |
 | `gwaslab_sumstats_rsid_to_chrpos.py` | `mysumstats.rsid_to_chrpos()` | Assign coordinates from rsIDs via HDF5/VCF |
+| `gwaslab_sumstats_rsid_to_chrpos2.py` | `mysumstats.rsid_to_chrpos2()` | Assign coordinates from rsIDs via HDF5 lookups |
 | `gwaslab_sumstats_check_af.py` | `mysumstats.check_af()` | Check DAF difference vs reference VCF |
 | `gwaslab_sumstats_infer_af.py` | `mysumstats.infer_af()` | Infer EAF from reference VCF |
 | `gwaslab_sumstats_to_format.py` | `mysumstats.to_format()` | Export to LDSC, PLINK, METAL, SSF, etc. |
 | `gwaslab_sumstats_report.py` | `mysumstats.report()` | Generate complete HTML QC report |
 
 GWASLab 4.2.2 can raise an `UnboundLocalError` when `assign_rsid2()` uses a TSV without a VCF/BCF and variants need assignment. Use a VCF/BCF reference with `--ref_rsid_vcf`; `--ref_rsid_tsv` can also be supplied as a reusable lookup.
+
+For `rsid_to_chrpos2()`, provide a directory of pre-generated chromosome HDF5 lookup files with `--ref_hdf5` or use `--ref_vcf` to select the directory containing them. The VCF is not converted automatically. Keep only one reference set in the directory. A single HDF5 file may be supplied, but GWASLab does not infer CHR from it. Set `--build` to the reference build (for example `19` or `38`); it defaults to `99` (unknown).
 
 #### Fix (`sumstats/fix/`)
 
@@ -96,7 +99,8 @@ GWASLab 4.2.2 can raise an `UnboundLocalError` when `assign_rsid2()` uses a TSV 
 | Script | GWASLab Method | Description |
 | --- | --- | --- |
 | `gwaslab_sumstats_get_lead.py` | `mysumstats.get_lead()` | Extract lead variants with sliding window |
-| `gwaslab_sumstats_get_top.py` | `mysumstats.get_top()` / `get_novel()` / `get_density()` | Extract top variants, GWAS Catalog novel variants, or density |
+| `gwaslab_sumstats_get_top.py` | `mysumstats.get_top()` / `get_density()` | Extract top variants, calculating density when needed |
+| `gwaslab_sumstats_get_novel.py` | `mysumstats.get_novel()` | Identify novel associations |
 | `gwaslab_sumstats_anno_gene.py` | `mysumstats.anno_gene()` | Annotate nearest gene names |
 | `gwaslab_sumstats_get_per_snp_r2.py` | `mysumstats.get_per_snp_r2()` / `get_ess()` | Calculate per-SNP R2, F-stats, and effective N |
 | `gwaslab_sumstats_get_gc.py` | `mysumstats.get_gc()` | Calculate Genomic Inflation Factor (Lambda GC) |
@@ -107,7 +111,7 @@ GWASLab 4.2.2 can raise an `UnboundLocalError` when `assign_rsid2()` uses a TSV 
 
 ### Plotting CLI Scripts
 
-This Docker image includes dedicated command-line plotting wrappers located in `/opt/` (and on `PATH`):
+This Docker image includes dedicated command-line plotting wrappers located in `/opt/plot/` (and on `PATH`):
 
 | Script | GWASLab function | Description |
 | --- | --- | --- |
@@ -129,7 +133,6 @@ This Docker image includes dedicated command-line plotting wrappers located in `
 | `gwaslab_plot_effect.py` | `mysumstats.plot_effect()` | Effect sizes with optional EAF/SNPR2 side panels |
 | `gwaslab_plot_pipcs.py` | `mysumstats.plot_pipcs()` | Fine-mapping credible sets and PIP regional plot |
 | `gwaslab_plot_associations.py` | `mysumstats.plot_associations()` | Trait association heatmap |
-| `gwaslab_sumstats_ldsc.py` | `mysumstats.estimate_h2_by_ldsc()` / `estimate_rg_by_ldsc()` | Heritability (h2) and genetic correlation (rg) via LDSC |
 
 ### Reference Data CLI Scripts (`reference/`)
 
@@ -139,6 +142,18 @@ This Docker image includes dedicated command-line plotting wrappers located in `
 | `gwaslab_check_format.py` | `gl.check_format()` | Inspect predefined header mappings for GWAS format presets |
 | `gwaslab_download_sumstats.py` | `gl.download_sumstats()` | Download GWAS Catalog summary statistics by GCST accession |
 | `gwaslab_get_power.py` | `gl.get_power()` | Calculate statistical power for association studies |
+| `gwaslab_process_vcf_to_hfd5.py` | `gl.process_vcf_to_hfd5()` | Convert an indexed VCF to chromosome-specific HDF5 rsID lookup files |
+
+For `gwaslab_process_vcf_to_hfd5.py`, the VCF must have a matching `.tbi` or `.csi` index alongside it. GWASLab 4.2.2 can misidentify hg38 RefSeq contigs as hg19 because the two builds share the mitochondrial accession. For hg38, supply `--chr_dict_json` with a JSON object mapping VCF contig names to chromosome numbers, for example `{"NC_000001.11": 1, "NC_012920.1": 25}`. Include all chromosomes to be processed. Check the logged chromosome list, row counts, and errors before using the output; per-chromosome errors can be logged without failing the overall conversion.
+
+### Workflow CLI Scripts (`workflows/`)
+
+| Script | Description |
+| --- | --- |
+| `gwaslab_workflows_basic_qc_and_id_update.py` | Run basic QC and update variant IDs using optional reference data |
+| `gwaslab_workflows_downstream_analysis_and_plots.py` | Extract lead or top variants and generate association plots |
+
+The downstream workflow requires GTF, population reference VCF, and dbSNP VCF inputs. Each enabled analysis or plot requires its corresponding kwargs JSON file; `--regional` also requires `--lead_variants`. Example kwargs files are available in `templates/`.
 
 #### CLI Example
 

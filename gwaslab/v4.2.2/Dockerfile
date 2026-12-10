@@ -53,15 +53,15 @@ RUN chmod -R 755 /opt/
 ENV PATH="/opt:/opt/common:/opt/plot:/opt/reference:/opt/sumstats/core:/opt/sumstats/fix:/opt/sumstats/filter:/opt/sumstats/downstream:/opt/workflows:${PATH}"
 
 # Set working directory
-RUN mkdir -p /data/inputs
+RUN mkdir -p /data/{inputs,templates}
 WORKDIR /data
 ADD inputs/formatbook.json /data/inputs/
-RUN chmod 777 /data
+ADD templates/ /data/templates/
+RUN chmod -R 777 /data
 ENV GWASLAB_DATA_DIR="/data"
 ENV GWASLAB_CONFIG="/data/config.json"
 ENV MPLCONFIGDIR="/data"
 ENV XDG_CACHE_HOME=/data/.cache
-
 
 # Default command
 CMD ["python3", "-c", "import gwaslab as gl; print(f'GWASLab version: {gl.__version__}')"]

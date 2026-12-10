@@ -1,0 +1,12 @@
+{
+    "windowsizekb": 500,
+    "sig_level": 5e-8,
+    "use_p": false,
+    "anno": false,
+    "source": "ensembl",
+    "gtf_path": null,
+    "build": "19",
+    "wc_correction": false,
+    "gls": false,
+    "verbose": true
+}

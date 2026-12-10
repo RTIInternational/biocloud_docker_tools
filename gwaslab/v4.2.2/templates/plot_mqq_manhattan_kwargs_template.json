@@ -1,0 +1,63 @@
+{
+  "mode": "m",
+  "build": "19",
+  "check": true,
+  "verbose": true,
+
+  "skip": 2,
+  "cut": 20,
+  "cutfactor": 10,
+  "jagged": false,
+  "jagged_len": 0.01,
+  "jagged_wid": 0.01,
+
+  "use_rank": false,
+  "xtight": false,
+  "chrpad": 0.02,
+  "drop_chr_start": false,
+
+  "sig_level": 5e-8,
+  "sig_line_color": "grey",
+  "suggestive_sig_line": true,
+  "suggestive_sig_level": 1e-6,
+  "suggestive_sig_line_color": "blue",
+  "additional_line": [],
+  "additional_line_color": [],
+  "cut_line_color": "purple",
+
+  "anno": "GENENAME",
+  "anno_sig_level": 5e-8,
+  "windowsizekb": 500,
+  "anno_style": "right",
+  "anno_set": [],
+  "anno_alias": {},
+  "anno_d": {},
+  "arm_scale": 1.0,
+  "arm_scale_d": {},
+  "anno_gtf_path": null,
+  "repel_force": 0.03,
+
+  "highlight": [],
+  "highlight_windowkb": 500,
+  "highlight_color": "#CB132D",
+  "highlight_anno_kwargs": {},
+
+  "pinpoint": [],
+  "pinpoint_color": "red",
+
+  "colors": ["#597FBB", "#74BAD3"],
+  "marker_size": [5, 20],
+  "fontsize": 10,
+  "anno_fontsize": 10,
+  "title": null,
+  "title_fontsize": 15,
+
+  "fig_kwargs": {
+    "figsize": [15, 5]
+  },
+  "save": "manhattan_plot.png",
+  "save_kwargs": {
+    "dpi": 300,
+    "facecolor": "white"
+  }
+}
