@@ -32,7 +32,8 @@ option_list <- list(
   make_option(
     "--sample_sizes",
     type = "character",
-    help = "Comma-separated list of sample sizes (required)"
+    default = NULL,
+    help = "Comma-separated list of sample sizes (optional)"
   ),
   make_option(
     "--se_logit",
@@ -144,10 +145,7 @@ str(opt)
 ## Process arguments
 sumstats_files <- split_csv(opt$sumstats_files)
 trait_names <- split_csv(opt$trait_names)
-sample_sizes <- as.numeric(unlist(split_csv(opt$sample_sizes)))
-if (anyNA(sample_sizes)) {
-  stop("Invalid value for --sample_sizes. Values must be numeric.")
-}
+sample_sizes <- if (!is.null(opt$sample_sizes)) as.numeric(unlist(split_csv(opt$sample_sizes))) else NULL
 se_logit <- parse_bool_csv(opt$se_logit, "--se_logit")
 ols <- if (!is.null(opt$ols)) {
   parse_bool_csv(opt$ols, "--ols")

@@ -22,6 +22,7 @@ option_list <- list(
   make_option(
     "--sample_sizes",
     type = "character",
+    default = NULL,
     help = "Comma-separated list of sample sizes (optional)"
   ),
   make_option(
@@ -98,9 +99,6 @@ sample_sizes <- if (!is.null(opt$sample_sizes)) as.numeric(unlist(split_csv(opt$
 
 # Check that sumstats_files and sample_sizes have consistent lengths
 # if sample_sizes is provided
-if (!is.null(opt$sample_sizes) && anyNA(sample_sizes)) {
-  stop("Invalid value for --sample_sizes. Values must be numeric.")
-}
 if (
   !is.null(sample_sizes) &&
   length(sample_sizes) != length(sumstats_files)
