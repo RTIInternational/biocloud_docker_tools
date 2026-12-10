@@ -7,14 +7,15 @@ split_csv <- function(x) {
 
 parse_bool_csv <- function(x, option_name) {
   values <- split_csv(x)
-  normalized <- tolower(values)
-  if (any(!normalized %in% c("true", "false"))) {
+  normalized <- toupper(values)
+  if (any(!normalized %in% c("TRUE", "FALSE"))) {
     stop(
       "Invalid value for ", option_name,
       ". Values must be comma-separated true or false values."
     )
   }
-  normalized == "true"
+  storage.mode(normalized) <- "logical"
+  normalized
 }
 
 option_list <- list(

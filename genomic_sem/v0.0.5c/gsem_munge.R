@@ -22,7 +22,7 @@ option_list <- list(
   make_option(
     "--sample_sizes",
     type = "character",
-    help = "Comma-separated list of sample sizes (required)"
+    help = "Comma-separated list of sample sizes (optional)"
   ),
   make_option(
     "--ref_snp_list",
@@ -77,7 +77,6 @@ opt <- parse_args(parser)
 required_parameters <- c(
   "sumstats_files",
   "trait_names",
-  "sample_sizes",
   "ref_snp_list",
   "out_dir"
 )
@@ -95,15 +94,24 @@ str(opt)
 out_dir <- ifelse(endsWith(opt$out_dir, "/"), opt$out_dir, paste0(opt$out_dir, "/")) # nolint: line_length_linter.
 sumstats_files <- split_csv(opt$sumstats_files)
 trait_names <- split_csv(opt$trait_names)
-sample_sizes <- as.numeric(unlist(split_csv(opt$sample_sizes)))
+sample_sizes <- if (!is.null(opt$sample_sizes)) as.numeric(unlist(split_csv(opt$sample_sizes))) else NULL # nolint: line_length_linter.
 
-if (anyNA(sample_sizes)) {
+# Check that sumstats_files and sample_sizes have consistent lengths
+# if sample_sizes is provided
+if (!is.null(opt$sample_sizes) && anyNA(sample_sizes)) {
   stop("Invalid value for --sample_sizes. Values must be numeric.")
 }
-if (length(sumstats_files) != length(trait_names) ||
-    length(sample_sizes) != length(sumstats_files)) {
-  stop("--sumstats_files, --trait_names, and --sample_sizes must have the same length.")
+if (
+  !is.null(sample_sizes) &&
+  length(sample_sizes) != length(sumstats_files)
+) {
+  stop("--sumstats_files and --sample_sizes must have the same length.")
 }
+# Check that trait_names and sumstats_files have consistent lengths
+if (length(sumstats_files) != length(trait_names)) {
+  stop("--sumstats_files and --trait_names must have the same length.")
+}
+# Check that the number of cores is valid
 if (opt$cores < 1) {
   stop("Invalid value for --cores. Must be a positive integer.")
 }
