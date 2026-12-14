@@ -28,7 +28,7 @@ load_sumstats = _COMMON_MODULE.load_sumstats
 save_sumstats = _COMMON_MODULE.save_sumstats
 
 def reconstruct_anchor_at_pos(row, fasta):
-    chrom = f"chr{row['CHR']}"  # UCSC hg19 uses "chr1".."chr22", "chrX", "chrY"
+    chrom = f"chr{row['CHR']}"
     pos = int(row["POS"])
     anchor = fasta.fetch(chrom, pos - 1, pos).upper()  # 1-based POS -> 0-based [pos-1, pos)
     ea = anchor if row["EA"] == "-" else anchor + row["EA"]
@@ -150,6 +150,11 @@ def main():
 
     args = parser.parse_args()
 
+    # Print args
+    print("Arguments:")
+    for arg, value in vars(args).items():
+        print(f"  {arg}: {value}")
+    
     try:
         # Load summary statistics
         mysumstats = load_sumstats(args)
@@ -169,7 +174,6 @@ def main():
             print("Reconstructing anchor alleles at positions with missing EA or NEA.")
             mask = (mysumstats.data["EA"] == "-") | (mysumstats.data["NEA"] == "-")
             if mask.any():
-                print("test")
                 fasta = pysam.FastaFile(args.reference_fasta)
                 reconstructed = mysumstats.data.loc[mask].apply(
                     reconstruct_anchor_at_pos, axis=1, result_type="expand", fasta=fasta

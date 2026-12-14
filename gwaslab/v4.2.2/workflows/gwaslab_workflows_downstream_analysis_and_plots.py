@@ -150,6 +150,11 @@ def main():
 
     args = parser.parse_args()
 
+    # Print args
+    print("Arguments:")
+    for arg, value in vars(args).items():
+        print(f"  {arg}: {value}")
+
     required_kwargs = {
         "lead_variants": args.lead_variants_kwargs_json,
         "top_variants": args.top_variants_kwargs_json,
