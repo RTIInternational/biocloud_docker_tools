@@ -68,6 +68,12 @@ def main():
         help="Output prefix for sumstats and summary outputs."
     )
     parser.add_argument(
+        "--out_build",
+        type=str,
+        default="38",
+        help="Output genome build for the output summary statistics."
+    )
+    parser.add_argument(
         "--out_fmt",
         type=str,
         default="gwaslab",
@@ -82,7 +88,7 @@ def main():
         help="Space-separated list of output columns to include."
     )
     parser.add_argument(
-        "--out_filter_no_rsid",
+        "--filter_no_rsid",
         action="store_true",
         default=False,
         help="Filter out rows with no RSID."
@@ -134,6 +140,18 @@ def main():
         action="store_true",
         default=False,
         help="Remove bad quality variants during reference check."
+    )
+    parser.add_argument(
+        "--liftover_chain_file",
+        type=str,
+        default=None,
+        help="Liftover chain file path for genome build conversion."
+    )
+    parser.add_argument(
+        "--liftover_remove",
+        action="store_true",
+        default=False,
+        help="Remove variants that fail liftover."
     )
     parser.add_argument(
         "--threads",
@@ -243,13 +261,24 @@ def main():
             verbose=True
         )
         
+        # Liftover
+        if (mysumstats.build != args.out_build):
+            print("Performing liftover.")
+            mysumstats.liftover(
+                chain_path=args.liftover_chain_file,
+                from_build=mysumstats.build,
+                to_build=args.out_build,
+                remove=args.liftover_remove,
+                verbose=True
+            )
+        
         # Save summary statistics
         save_sumstats(
             mysumstats,
             args.out_prefix, 
             out_fmt=args.out_fmt,
             out_cols=args.out_cols,
-            out_filter_no_rsid=args.out_filter_no_rsid,
+            filter_no_rsid=args.filter_no_rsid,
             formatbook_path=args.formatbook_json
         )
         

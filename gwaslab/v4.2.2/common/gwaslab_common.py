@@ -70,10 +70,10 @@ def match_sumstats_metadata(sumstats_files, formats, metadata_paths):
     return [next(metadata_iter) if fmt == "table" else None for fmt in formats]
 
 
-def save_sumstats(mysumstats, out_prefix, out_fmt="gwaslab", gzip=True, out_cols=[], out_filter_no_rsid=False, formatbook_path="/data/inputs/formatbook.json"):
+def save_sumstats(mysumstats, out_prefix, out_fmt="gwaslab", gzip=True, out_cols=[], filter_no_rsid=False, formatbook_path="/data/inputs/formatbook.json"):
     Path(out_prefix).parent.mkdir(parents=True, exist_ok=True)
     # Filter out rows without rsID if requested
-    if out_filter_no_rsid:
+    if filter_no_rsid:
         mysumstats.data = mysumstats.data[mysumstats.data["rsID"].notna()]
     # Determine the final set of output columns based on user-specified columns and available data
     final_out_cols = []
