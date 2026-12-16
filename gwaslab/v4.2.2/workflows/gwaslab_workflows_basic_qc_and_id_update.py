@@ -68,6 +68,26 @@ def main():
         help="Output prefix for sumstats and summary outputs."
     )
     parser.add_argument(
+        "--reference_fasta",
+        required=True,
+        type=str,
+        default=None,
+        help="Reference FASTA file path for reference check and allele reconstruction (must be bgzipped)."
+    )
+    parser.add_argument(
+        "--dbsnp_vcf",
+        required=True,
+        type=str,
+        default=None,
+        help="Reference RSID VCF file path for harmonization."
+    )
+    parser.add_argument(
+        "--liftover_chain_file",
+        type=str,
+        default=None,
+        help="Liftover chain file path for genome build conversion."
+    )
+    parser.add_argument(
         "--out_build",
         type=str,
         default="38",
@@ -100,24 +120,6 @@ def main():
         help="Filter out rows with no RSID."
     )
     parser.add_argument(
-        "--reference_fasta",
-        type=str,
-        default=None,
-        help="Reference FASTA file path for reference check and allele reconstruction (must be bgzipped)."
-    )
-    parser.add_argument(
-        "--dbsnp_hdf5_dir",
-        type=str,
-        default=None,
-        help="Directory containing HDF5 files for mapping RSID to CHR and POS."
-    )
-    parser.add_argument(
-        "--dbsnp_vcf",
-        type=str,
-        default=None,
-        help="Reference RSID VCF file path for harmonization."
-    )
-    parser.add_argument(
         "--basic_check_remove",
         action="store_true",
         default=False,
@@ -148,12 +150,6 @@ def main():
         help="Remove bad quality variants during reference check."
     )
     parser.add_argument(
-        "--liftover_chain_file",
-        type=str,
-        default=None,
-        help="Liftover chain file path for genome build conversion."
-    )
-    parser.add_argument(
         "--liftover_remove",
         action="store_true",
         default=False,
@@ -182,6 +178,10 @@ def main():
     try:
         # Load summary statistics
         mysumstats = load_sumstats(args)
+        
+        # Check if chain file is provided for liftover
+        if mysumstats.build != args.out_build and not args.liftover_chain_file:
+            raise ValueError("Chain file must be provided for liftover.")
         
         # Fill BETA from OR if OR is provided and BETA is missing
         cols = mysumstats.columns.tolist()
@@ -278,6 +278,12 @@ def main():
                 verbose=True
             )
         
+        # Save summary JSON
+        summary_path = args.out_prefix + ".summary.json"
+        Path(summary_path).parent.mkdir(parents=True, exist_ok=True)
+        with open(summary_path, "w") as summary_file:
+            json.dump(mysumstats.summary(), summary_file, indent=2, default=str)
+        
         # Save summary statistics
         out_cols = mysumstats.data.columns.tolist() if args.out_all_cols else args.out_cols
         save_sumstats(
@@ -288,12 +294,6 @@ def main():
             filter_no_rsid=args.filter_no_rsid,
             formatbook_path=args.formatbook_json
         )
-        
-        # Save summary JSON after preprocessing
-        summary_path = args.out_prefix + ".summary.json"
-        Path(summary_path).parent.mkdir(parents=True, exist_ok=True)
-        with open(summary_path, "w") as summary_file:
-            json.dump(mysumstats.summary(), summary_file, indent=2, default=str)
         print(f"Successfully ran gSEM preprocessing and saved outputs with prefix {args.out_prefix}")
         
     except Exception as e:
