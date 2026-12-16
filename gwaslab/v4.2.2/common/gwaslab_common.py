@@ -26,12 +26,18 @@ def load_sumstats(args):
     if args.sumstats_file_fmt != "table":
         raise ValueError(f"Unsupported sumstats format: {args.sumstats_file_fmt}")
     sumstats_metadata = _load_sumstats_metadata(args)
-    sumstats_metadata["sumstats"] = args.sumstats_file
     kwreadargs = sumstats_metadata.pop("kwreadargs", {})
     if not isinstance(kwreadargs, dict):
         raise ValueError("'kwreadargs' in Sumstats metadata JSON must be a JSON object")
-
-    return gl.Sumstats(**sumstats_metadata, **kwreadargs)
+    if getattr(args, "out_all_cols", False):
+        if sumstats_metadata.get("tab_fmt") not in ["csv", "tsv"]:
+            raise ValueError("Unsupported tabular format in sumstats metadata")
+        sep = "," if sumstats_metadata.get("tab_fmt") == "csv" else "\t"
+        sumstats_df = pd.read_csv(args.sumstats_file, sep=sep, dtype=str)
+        return gl.Sumstats(sumstats_df, **sumstats_metadata)
+    else:
+        sumstats_metadata["sumstats"] = args.sumstats_file
+        return gl.Sumstats(**sumstats_metadata, **kwreadargs)
 
 
 def load_sumstats_dataframe(args, sep="\t"):

@@ -88,6 +88,12 @@ def main():
         help="Space-separated list of output columns to include."
     )
     parser.add_argument(
+        "--out_all_cols",
+        action="store_true",
+        default=False,
+        help="Keep all columns from the input summary statistics file."
+    )
+    parser.add_argument(
         "--filter_no_rsid",
         action="store_true",
         default=False,
@@ -273,11 +279,12 @@ def main():
             )
         
         # Save summary statistics
+        out_cols = mysumstats.data.columns.tolist() if args.out_all_cols else args.out_cols
         save_sumstats(
             mysumstats,
-            args.out_prefix, 
+            args.out_prefix,
             out_fmt=args.out_fmt,
-            out_cols=args.out_cols,
+            out_cols=out_cols,
             filter_no_rsid=args.filter_no_rsid,
             formatbook_path=args.formatbook_json
         )
