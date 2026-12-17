@@ -62,12 +62,6 @@ def main():
         help="Sumstats metadata JSON file; required for table input."
     )
     parser.add_argument(
-        "--out_prefix",
-        required=True,
-        type=str,
-        help="Output prefix for sumstats and summary outputs."
-    )
-    parser.add_argument(
         "--reference_fasta",
         required=True,
         type=str,
@@ -88,10 +82,10 @@ def main():
         help="Liftover chain file path for genome build conversion."
     )
     parser.add_argument(
-        "--out_build",
+        "--out_prefix",
         type=str,
-        default="38",
-        help="Output genome build for the output summary statistics."
+        default="output",
+        help="Prefix for the output files."
     )
     parser.add_argument(
         "--out_fmt",
@@ -112,6 +106,12 @@ def main():
         action="store_true",
         default=False,
         help="Keep all columns from the input summary statistics file."
+    )
+    parser.add_argument(
+        "--out_build",
+        type=str,
+        default="38",
+        help="Output genome build for the output summary statistics."
     )
     parser.add_argument(
         "--filter_no_rsid",
