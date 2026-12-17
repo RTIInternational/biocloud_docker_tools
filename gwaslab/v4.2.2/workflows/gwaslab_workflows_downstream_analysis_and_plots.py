@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-GWASLab Workflows: QC
+GWASLab Workflows: Downstream Analysis and Plots
 """
 
 import argparse
@@ -22,11 +22,10 @@ if _COMMON_SPEC is None or _COMMON_SPEC.loader is None:
 _COMMON_MODULE = importlib.util.module_from_spec(_COMMON_SPEC)
 _COMMON_SPEC.loader.exec_module(_COMMON_MODULE)
 load_sumstats = _COMMON_MODULE.load_sumstats
-save_sumstats = _COMMON_MODULE.save_sumstats
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Run QC workflow in GWASLab.",
+        description="Run downstream analysis and plots workflow in GWASLab.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
 
